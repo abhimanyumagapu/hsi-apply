@@ -34,19 +34,20 @@
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand span { font: 22px/1 VT323, monospace; letter-spacing: 0.02em; color: var(--ink); }
 
-  /* mascot: dot-matrix pixels with a little grain, blinking visor, shuffling legs */
+  /* mascot: solid pixels, CRT glow + scanlines (from mascot_idle.html), blinking visor, shuffling legs */
   .mascot {
-    --px: 3px;
+    --px: 4px;
     display: grid;
     grid-template-columns: repeat(15, var(--px));
     grid-auto-rows: var(--px);
     flex-shrink: 0;
-    filter: drop-shadow(0 0 2px rgba(90, 200, 255, 0.55));
+    filter: drop-shadow(0 0 1px rgba(120, 205, 255, 0.8)) drop-shadow(0 0 5px rgba(56, 182, 255, 0.45));
   }
   .mascot i { display: block; }
-  .mascot .on, .mascot .leg { background: var(--blue); background-clip: content-box; padding: 0.5px; }
-  .mascot .eye { background: var(--ink); background-clip: content-box; padding: 0.5px; transition: background-color 70ms ease; }
-  .mascot .eye.shut { background-color: var(--blue); }
+  .mascot .on, .mascot .leg, .mascot .eye.shut {
+    background: repeating-linear-gradient(to bottom, var(--blue) 0 1px, #3fa9e2 1px 2px);  /* scanlines */
+  }
+  .mascot .eye { background: var(--ink); }
   .mascot .leg { transition: transform 280ms cubic-bezier(0.45, 0, 0.55, 1); }
 
   h1 { margin: 72px 0 0; font-size: 30px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; }
@@ -210,7 +211,6 @@
     if (ch === "#") c.className = "on";
     if (ch === "o") { c.className = "eye"; eyes.push(c); }
     if (ch === "p") { c.className = "leg"; legs.push(c); }
-    if (ch === "#" || ch === "p") c.style.opacity = (0.62 + Math.random() * 0.38).toFixed(2); // grain
     mascot.appendChild(c);
   });
 
@@ -242,7 +242,7 @@
       while (Date.now() < end) {
         legs.forEach((l, i) => {
           const dir = i % 2 === 0 ? phase : -phase;
-          l.style.transform = `translateX(${(dir * rand(1.2, 3)).toFixed(2)}px)`;
+          l.style.transform = `translateX(${(dir * rand(1.5, 4)).toFixed(2)}px)`;
         });
         phase = -phase;
         await wait(rand(260, 420));
