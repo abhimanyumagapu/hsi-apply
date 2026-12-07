@@ -151,8 +151,8 @@
     </div>
 
     <div class="field">
-      <label for="github">GitHub</label>
-      <input id="github" name="github" type="text" placeholder="github.com/username">
+      <label for="github">GitHub <span class="req" aria-hidden="true">*</span></label>
+      <input id="github" name="github" type="text" placeholder="github.com/username" required>
     </div>
 
     <div class="field">
@@ -307,8 +307,10 @@
 
     const name = f.name.value.trim();
     const email = f.email.value.trim();
+    const github = f.github.value.trim();
     if (!name) return showError("Please add your full name."), f.name.focus();
     if (!/^\S+@\S+\.\S+$/.test(email)) return showError("Please add a valid email."), f.email.focus();
+    if (!github) return showError("Please add your GitHub."), f.github.focus();
 
     const file = fileInput.files[0];
     if (file && file.size > MAX_MB * 1024 * 1024) return showError(`Your resume is over ${MAX_MB} MB. Please upload a smaller file.`);
