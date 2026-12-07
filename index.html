@@ -36,7 +36,7 @@
 
   /* mascot: solid pixels, CRT glow + scanlines (from mascot_idle.html), blinking visor, shuffling legs */
   .mascot {
-    --px: 4px;
+    --px: 3.2px;
     display: grid;
     grid-template-columns: repeat(15, var(--px));
     grid-auto-rows: var(--px);
@@ -242,7 +242,7 @@
       while (Date.now() < end) {
         legs.forEach((l, i) => {
           const dir = i % 2 === 0 ? phase : -phase;
-          l.style.transform = `translateX(${(dir * rand(1.5, 4)).toFixed(2)}px)`;
+          l.style.transform = `translateX(${(dir * rand(1.2, 3.2)).toFixed(2)}px)`;
         });
         phase = -phase;
         await wait(rand(260, 420));
