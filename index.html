@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Application · Hardware Superintelligence</title>
+<meta name="description" content="Apply to Hardware Superintelligence. Chips that design themselves.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 9' shape-rendering='crispEdges'%3E%3Cpath fill='%235AC8FF' d='M1 1h13v7H1zM0 2h15v1H0zM0 6h15v1H0zM3 0h1v9H3zM6 0h1v9H6zM9 0h1v9H9zM12 0h1v9h-1z'/%3E%3Cpath fill='%230D2232' d='M3 3h9v1H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6fafd;
+    --ink: #0d2232;
+    --soft: #52626f;
+    --line: #d6e2ea;
+    --blue: #5ac8ff;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 300 15px/1.7 "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main { max-width: 600px; margin: 0 auto; padding: 40px 24px 96px; }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 30px; height: 18px; flex-shrink: 0; }
+  .brand span { font: 21px/1 VT323, monospace; letter-spacing: 0.02em; color: var(--ink); }
+
+  h1 { margin: 72px 0 0; font-size: 30px; font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; }
+  .cursor {
+    display: inline-block; width: 0.5em; height: 0.95em; margin-left: 6px;
+    vertical-align: -0.1em; background: var(--blue);
+    animation: blink 1.1s steps(1) 4;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .intro .tagline { margin: 24px 0 0; font-weight: 500; color: var(--ink); }
+  .intro p { margin: 6px 0 0; color: var(--soft); }
+  .intro p + p { margin-top: 12px; }
+
+  form { margin-top: 44px; padding-top: 36px; border-top: 1px dashed var(--line); }
+  .field { margin-bottom: 24px; }
+
+  label, .label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 14px; }
+  .req { color: var(--blue); }
+  .hint { display: block; font-weight: 300; color: var(--soft); }
+
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%; padding: 10px 12px;
+    font: 400 14px/1.5 "IBM Plex Mono", ui-monospace, monospace; color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 6px; outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  textarea { min-height: 112px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: #a3b1bc; }
+  input:focus, textarea:focus { border-color: #8fd6fb; box-shadow: 0 0 0 3px rgba(90, 200, 255, 0.2); }
+
+  .drop {
+    position: relative; padding: 20px; text-align: center; font-size: 14px; color: var(--soft);
+    background: #fff; border: 1px dashed #c3d3de; border-radius: 6px;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+  .drop.dragging, .drop:focus-within { border-color: var(--blue); background: #f9fdff; }
+  .drop strong { color: var(--ink); font-weight: 500; }
+  .drop small { display: block; margin-top: 2px; font-size: 12px; }
+
+  .trap { position: absolute; left: -9999px; }
+
+  button {
+    height: 42px; margin-top: 4px; padding: 0 20px;
+    font: 400 14px "IBM Plex Mono", ui-monospace, monospace; color: #fff;
+    background: var(--ink); border: 0; border-radius: 6px; cursor: pointer;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, opacity 150ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) { button:hover { background: #1b3447; } }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+  .error { margin: 12px 0 0; font-size: 13px; color: #b42318; }
+
+  .done { display: none; margin-top: 44px; padding-top: 36px; border-top: 1px dashed var(--line); }
+  .done h2 { margin: 0; font-size: 18px; font-weight: 500; }
+  .done p { margin: 6px 0 0; color: var(--soft); }
+  .sent form { display: none; }
+  .sent .done { display: block; animation: in 300ms var(--ease-out); }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor, .sent .done { animation: none; }
+    button:active { transform: none; }
+  }
+  @media (max-width: 520px) { h1 { margin-top: 56px; font-size: 26px; } }
+</style>
+</head>
+<body>
+<main id="app">
+  <div class="brand">
+    <svg viewBox="0 0 15 9" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#5AC8FF" d="M1 1h13v7H1zM0 2h15v1H0zM0 6h15v1H0zM3 0h1v9H3zM6 0h1v9H6zM9 0h1v9H9zM12 0h1v9h-1z"/>
+      <path fill="#0D2232" d="M3 3h9v1H3z"/>
+    </svg>
+    <span>Hardware Superintelligence</span>
+  </div>
+
+  <h1>Job Application<span class="cursor" aria-hidden="true"></span></h1>
+
+  <div class="intro">
+    <p class="tagline">Chips that design themselves.</p>
+    <p>Hardware Superintelligence is an AI research company building autonomous chips. Today, a new chip takes large teams of engineers and years of work. We're building AI where you describe the chip you want, and it delivers the finished design in weeks.</p>
+    <p>Thanks for your interest in joining us. Fill this in and we'll get back to you.</p>
+  </div>
+
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+    </div>
+
+    <div class="field">
+      <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone number</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel">
+    </div>
+
+    <div class="field">
+      <label for="github">GitHub</label>
+      <input id="github" name="github" type="text" placeholder="github.com/username">
+    </div>
+
+    <div class="field">
+      <span class="label">Resume</span>
+      <div class="drop" id="drop">
+        <input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx" aria-label="Resume">
+        <span id="dropText"><strong>Choose a file</strong> or drag it here</span>
+        <small>PDF or Word, up to 5 MB</small>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="highlights">Share 2–3 bullet points that show exceptional ability
+        <span class="hint">Things you've built, research, competitions, etc.</span>
+      </label>
+      <textarea id="highlights" name="highlights"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="links">Any other relevant links
+        <span class="hint">LinkedIn, projects, papers, X, etc.</span>
+      </label>
+      <textarea id="links" name="links" style="min-height:88px"></textarea>
+    </div>
+
+    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button type="submit" id="submit">Submit application</button>
+    <p class="error" id="error" role="alert" hidden></p>
+  </form>
+
+  <div class="done" role="status">
+    <h2>Thanks, we've got it.</h2>
+    <p>We read every application and will get back to you.</p>
+  </div>
+</main>
+
+<script>
+  // Apps Script web app that saves applications to the Google Sheet.
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzimVdZnWsd3lyriEdpfaSzR5q4CqfsLJSI26HKm_O01Kr_GW6VViHZP5nGqbdrlEr2Hw/exec";
+  const MAX_MB = 5;
+
+  const form = document.getElementById("form");
+  const f = form.elements;
+  const button = document.getElementById("submit");
+  const error = document.getElementById("error");
+  const drop = document.getElementById("drop");
+  const fileInput = document.getElementById("resume");
+  const dropText = document.getElementById("dropText");
+
+  fileInput.addEventListener("change", () => {
+    const f = fileInput.files[0];
+    dropText.innerHTML = f ? "<strong></strong>" : "<strong>Choose a file</strong> or drag it here";
+    if (f) dropText.firstChild.textContent = f.name;
+  });
+  ["dragenter", "dragover"].forEach(e => drop.addEventListener(e, () => drop.classList.add("dragging")));
+  ["dragleave", "drop"].forEach(e => drop.addEventListener(e, () => drop.classList.remove("dragging")));
+
+  function showError(msg) {
+    error.textContent = msg;
+    error.hidden = false;
+  }
+
+  function readBase64(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result.split(",")[1]);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  async function post(body) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "POST", body });
+        const json = await res.json();
+        if (json.result === "success") return;
+      } catch (e) {}
+      await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+    }
+    throw new Error("failed");
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    error.hidden = true;
+
+    const name = f.name.value.trim();
+    const email = f.email.value.trim();
+    if (!name) return showError("Please add your full name."), f.name.focus();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return showError("Please add a valid email."), f.email.focus();
+
+    const file = fileInput.files[0];
+    if (file && file.size > MAX_MB * 1024 * 1024) return showError(`Your resume is over ${MAX_MB} MB. Please upload a smaller file.`);
+
+    button.disabled = true;
+    button.textContent = "Submitting…";
+
+    try {
+      const data = new FormData();
+      ["name", "email", "phone", "github", "highlights", "links", "website"].forEach(k => data.append(k, f[k].value.trim()));
+      if (file) {
+        data.append("resume_name", file.name);
+        data.append("resume_type", file.type || "application/octet-stream");
+        data.append("resume_data", await readBase64(file));
+      }
+      await post(data);
+      document.getElementById("app").classList.add("sent");
+      window.scrollTo({ top: 0 });
+    } catch (err) {
+      showError("Something went wrong. Please try again in a minute.");
+      button.disabled = false;
+      button.textContent = "Submit application";
+    }
+  });
+</script>
+</body>
+</html>
