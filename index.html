@@ -275,9 +275,27 @@
   ["dragenter", "dragover"].forEach(e => drop.addEventListener(e, () => drop.classList.add("dragging")));
   ["dragleave", "drop"].forEach(e => drop.addEventListener(e, () => drop.classList.remove("dragging")));
 
+  // Anonymous form events in GoatCounter (does nothing if it's blocked).
+  function track(name) {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
+  }
+  let started = false, submitted = false, lastField = "";
+  function touched(e) {
+    const name = e.target.name;
+    if (!name || name === "website") return;
+    lastField = name;
+    if (!started) { started = true; track("form-started"); }
+  }
+  form.addEventListener("focusin", touched);
+  form.addEventListener("change", touched);
+  window.addEventListener("pagehide", () => {
+    if (started && !submitted) track("form-left-at-" + lastField);
+  });
+
   function showError(msg) {
     error.textContent = msg;
     error.hidden = false;
+    track("form-error: " + msg);
   }
 
   function readBase64(file) {
@@ -327,6 +345,8 @@
         data.append("resume_data", await readBase64(file));
       }
       await post(data);
+      submitted = true;
+      track("form-submitted");
       document.getElementById("app").classList.add("sent");
       window.scrollTo({ top: 0 });
     } catch (err) {
